@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import profile from "../assets/profile.jpg";
-import { jsPDF } from "jspdf";
+import type { jsPDF as JsPDFDocument } from "jspdf";
 
 const SKILL_CATEGORIES = [
   {
@@ -116,7 +116,7 @@ const Resume: React.FC = () => {
   const PAGE_BREAK_THRESHOLD_LOW = 230;
 
   const checkPageBreak = (
-    doc: jsPDF,
+    doc: JsPDFDocument,
     yPos: number,
     threshold: number,
   ): number => {
@@ -127,7 +127,9 @@ const Resume: React.FC = () => {
     return yPos;
   };
 
-  const handleDownloadPDF = () => {
+  const handleDownloadPDF = async () => {
+    const { jsPDF } = await import("jspdf");
+
     const doc = new jsPDF({
       orientation: "portrait",
       unit: "mm",
