@@ -1,4 +1,3 @@
-
 {
   "name": "portfolio-react-ts",
   "version": "1.0.0",
@@ -11,7 +10,6 @@
   "dependencies": {
     "emailjs-com": "^3.2.0",
     "framer-motion": "^12.23.11",
-    "jspdf": "^4.2.1",
     "lucide-react": "^0.518.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
