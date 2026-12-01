@@ -1,21 +1,125 @@
 import React from "react";
 import { motion } from "framer-motion";
-import profile from '../assets/profile.jpg';
-import { jsPDF } from 'jspdf';
+import profile from "../assets/profile.jpg";
+import { jsPDF } from "jspdf";
 
-const SKILLS = [
-  "HTML", "CSS", "JavaScript", "React.js", "React Native", "TypeScript",
-  "Tailwind CSS", "Firebase", "Node.js", "PostgreSQL", "Figma", "Adobe XD",
-  "Flutter", "FlutterFlow", "Framer Motion", "Git", "Microsoft Office Suite",
-  "Google Workspace", "Zoom", "Skype", "LinkedIn", 
-  "Social Media Management", "Team Collaboration"
+const SKILL_CATEGORIES = [
+  {
+    title: "Programming Languages & Query Languages",
+    skills: ["JavaScript (ES6+)", "TypeScript", "SQL", "GROQ", "HTML5", "CSS3"],
+  },
+  {
+    title: "Frontend & Mobile Development",
+    skills: [
+      "React.js",
+      "Next.js (App Router, Server Components, API Routes)",
+      "React Native",
+      "Expo",
+      "Expo Router",
+    ],
+  },
+  {
+    title: "UI Development & Design",
+    skills: [
+      "Tailwind CSS",
+      "NativeWind",
+      "Responsive Design",
+      "Figma",
+      "Wireframing",
+      "Prototyping",
+      "UI Component Development",
+    ],
+  },
+  {
+    title: "Backend, APIs & Databases",
+    skills: [
+      "REST APIs",
+      "PostgreSQL",
+      "MySQL",
+      "Supabase",
+      "Firebase (Firestore)",
+      "Sanity CMS",
+      "GROQ",
+      "Database Design",
+      "API Integration",
+      "RSS Feed Processing",
+    ],
+  },
+  {
+    title: "Authentication, Payments & State Management",
+    skills: [
+      "Clerk",
+      "OAuth",
+      "Bearer Token Authentication",
+      "Supabase Auth",
+      "Stripe",
+      "Paystack",
+      "Zustand",
+      "AsyncStorage",
+    ],
+  },
+  {
+    title: "Cloud, Deployment & DevOps Tools",
+    skills: [
+      "AWS",
+      "Vercel",
+      "Expo EAS Build",
+      "EAS CLI",
+      "Git",
+      "GitHub",
+      "npm",
+    ],
+  },
+  {
+    title: "Data Analytics & Reporting",
+    skills: [
+      "Microsoft Excel (Pivot Tables, XLOOKUP/VLOOKUP, Power Query, Dashboards)",
+      "Power BI",
+      "Data Cleaning",
+      "Data Visualization",
+      "Reporting",
+    ],
+  },
+  {
+    title: "IT Support & Systems Administration",
+    skills: [
+      "Ubuntu Linux",
+      "Linux CLI",
+      "System Diagnostics",
+      "systemd",
+      "Hardware Troubleshooting",
+      "Network Support",
+      "HPE ProLiant Server Diagnostics",
+      "iLO",
+      "CPU/DIMM/PSU Isolation",
+    ],
+  },
+  {
+    title: "CMS & Digital Publishing",
+    skills: ["WordPress", "Rank Math SEO", "RSS Integrations", "Ad Inserter"],
+  },
+  {
+    title: "Professional Skills",
+    skills: [
+      "Technical Documentation",
+      "Problem-Solving",
+      "Project Coordination",
+      "Collaboration",
+      "Instruction & Training",
+      "Adaptability",
+    ],
+  },
 ];
 
 const Resume: React.FC = () => {
   const PAGE_BREAK_THRESHOLD_HIGH = 250;
   const PAGE_BREAK_THRESHOLD_LOW = 230;
 
-  const checkPageBreak = (doc: jsPDF, yPos: number, threshold: number): number => {
+  const checkPageBreak = (
+    doc: jsPDF,
+    yPos: number,
+    threshold: number,
+  ): number => {
     if (yPos > threshold) {
       doc.addPage();
       return 20;
@@ -25,14 +129,14 @@ const Resume: React.FC = () => {
 
   const handleDownloadPDF = () => {
     const doc = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: 'a4'
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4",
     });
 
     // Set font
-    doc.setFont('helvetica');
-    
+    doc.setFont("helvetica");
+
     let yPos = 20;
     const pageWidth = doc.internal.pageSize.getWidth();
     const margin = 20;
@@ -41,240 +145,334 @@ const Resume: React.FC = () => {
 
     // Header - Name and Title
     doc.setFontSize(22);
-    doc.setFont('helvetica', 'bold');
-    doc.text('OGUNYANKIN OLUMUYIWA', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("OGUNYANKIN OLUMUYIWA", margin, yPos);
     yPos += 8;
 
     doc.setFontSize(12);
-    doc.setFont('helvetica', 'normal');
-    doc.text('UI/UX Designer | Frontend Developer | Mobile App Developer', margin, yPos);
+    doc.setFont("helvetica", "normal");
+    doc.text(
+      "Software Engineer | Full-Stack Web & Mobile Developer",
+      margin,
+      yPos,
+    );
     yPos += sectionSpacing;
 
     // Contact Information
     doc.setFontSize(10);
-    doc.text('Nigeria', margin, yPos);
+    doc.text("Nigeria", margin, yPos);
     yPos += 5;
-    doc.text('Phone: +234 706 838 2474', margin, yPos);
+    doc.text("Phone: +234 706 838 2474", margin, yPos);
     yPos += 5;
-    doc.text('Email: ogunyankinolumuyiwa@gmail.com', margin, yPos);
+    doc.text("Email: ogunyankinolumuyiwa@gmail.com", margin, yPos);
     yPos += 5;
-    doc.text('Portfolio: https://devability.vercel.app/', margin, yPos);
+    doc.text("Portfolio: https://devability.vercel.app/", margin, yPos);
     yPos += 5;
-    doc.text('GitHub: https://github.com/Olamability', margin, yPos);
+    doc.text("GitHub: https://github.com/Olamability", margin, yPos);
     yPos += 5;
-    doc.text('LinkedIn: https://linkedin.com/in/olumuyiwa-ogunyankin-2208b6201', margin, yPos);
+    doc.text(
+      "LinkedIn: https://linkedin.com/in/olumuyiwa-ogunyankin-2208b6201",
+      margin,
+      yPos,
+    );
     yPos += sectionSpacing + 3;
 
     // Professional Summary Section
     doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('ABOUT ME', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("ABOUT ME", margin, yPos);
     yPos += lineHeight;
-    
+
     doc.setFontSize(10);
-    doc.setFont('helvetica', 'normal');
-    const summaryText = 'A dedicated and versatile IT professional with over 8 years of experience spanning education, technical support, and software development. My journey began as an ICT Instructor at Nigerian Naval School Imeri, where I developed a passion for technology education and digital transformation. Currently serving as an IT Support Staff/Teacher and UI/UX Designer | Frontend Developer | Mobile App Developer, I combine technical expertise with educational insight to create innovative digital solutions. I specialize in designing intuitive user interfaces, developing responsive web and mobile applications, and providing comprehensive IT support across educational and corporate environments.';
-    const summaryLines = doc.splitTextToSize(summaryText, pageWidth - 2 * margin);
+    doc.setFont("helvetica", "normal");
+    const summaryText =
+      "A Software Engineer with over 5 years of experience across software development, IT support, database administration, systems troubleshooting and technology education. Experienced in designing, developing and deploying web and mobile applications using JavaScript, TypeScript, React.js, Next.js and React Native (Expo). Skilled in API integration, database-driven application development, authentication, payment processing, CMS integration and cloud deployment. Combines practical software engineering experience with analytical problem-solving, technical support, infrastructure troubleshooting and a commitment to building reliable, user-focused digital solutions.";
+    const summaryLines = doc.splitTextToSize(
+      summaryText,
+      pageWidth - 2 * margin,
+    );
     doc.text(summaryLines, margin, yPos);
     yPos += summaryLines.length * 5 + sectionSpacing;
 
     // Work Experience Section
     doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('WORK EXPERIENCE', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("WORK EXPERIENCE", margin, yPos);
     yPos += lineHeight + 2;
 
-    // Job 1
     doc.setFontSize(11);
-    doc.setFont('helvetica', 'bold');
-    doc.text('IT Support Staff/Teacher', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("IT Systems Support Engineer / Software Engineer", margin, yPos);
     yPos += 5;
     doc.setFontSize(10);
-    doc.setFont('helvetica', 'italic');
-    doc.text('STETCOM, Kogi State | 2023 - Present', margin, yPos);
+    doc.setFont("helvetica", "italic");
+    doc.text(
+      "Toltem Tech International Limited, Akure, Ondo State, Nigeria (Hybrid) | October 2026 - Present",
+      margin,
+      yPos,
+    );
     yPos += 6;
-    
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     const job1Duties = [
-      'Provide comprehensive technical support for staff and students, ensuring smooth operation of IT infrastructure',
-      'Teach computer science and IT courses, developing curriculum aligned with educational standards',
-      'Maintain and troubleshoot computer systems, networks, and educational technology equipment',
-      'Train teachers and staff on effective use of educational technology platforms and tools',
-      "Manage school's digital learning management systems and online resources",
-      'Implement cybersecurity measures to protect student and institutional data'
+      "Develop, deploy and maintain internal software applications and web-based systems to support business operations, workflow automation and service delivery.",
+      "Diagnose and troubleshoot application, operating system, database and infrastructure-related issues, contributing to system availability and operational continuity.",
+      "Investigate software and hardware faults using systematic diagnostic procedures, command-line tools, application logs and system-level monitoring.",
+      "Analyze system performance and operational workflows to identify technical bottlenecks and recommend improvements to application performance and infrastructure reliability.",
     ];
-    
-    job1Duties.forEach(duty => {
-      const dutyLines = doc.splitTextToSize('• ' + duty, pageWidth - 2 * margin - 5);
+    job1Duties.forEach((duty) => {
+      const dutyLines = doc.splitTextToSize(
+        "• " + duty,
+        pageWidth - 2 * margin - 5,
+      );
       doc.text(dutyLines, margin + 3, yPos);
       yPos += dutyLines.length * 5;
     });
     yPos += 5;
 
-    // Job 2
+    yPos = checkPageBreak(doc, yPos, PAGE_BREAK_THRESHOLD_LOW);
+
     doc.setFontSize(11);
-    doc.setFont('helvetica', 'bold');
-    doc.text('UI/UX Designer | Frontend Developer | Mobile App Developer', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("Full-Stack Web & Mobile App Developer (Freelance)", margin, yPos);
     yPos += 5;
     doc.setFontSize(10);
-    doc.setFont('helvetica', 'italic');
-    doc.text('Ability Digitalz Media | 2023 - Present', margin, yPos);
+    doc.setFont("helvetica", "italic");
+    doc.text("Ability Digitalz Media, Remote | 2023 - Present", margin, yPos);
     yPos += 6;
-    
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     const job2Duties = [
-      'Design and develop responsive websites and modern web applications using React, TypeScript, and Tailwind CSS',
-      'Create intuitive user interfaces and engaging user experiences through comprehensive UX research and design',
-      'Build cross-platform mobile applications using React Native and Flutter frameworks',
-      'Collaborate with clients to understand requirements and deliver customized digital solutions',
-      'Conduct usability testing and iterate designs based on user feedback and analytics',
-      'Develop and maintain design systems and component libraries for consistent branding'
+      "Design and engineer scalable web and cross-platform mobile applications using React.js, Next.js, React Native (Expo), TypeScript, and Tailwind CSS/NativeWind.",
+      "Translate Figma prototypes into responsive interfaces, integrating backend databases (Supabase, PostgreSQL, Sanity CMS), authentication (Clerk), and secure payment workflows (Stripe, Paystack).",
+      "Manage and optimize digital publishing platforms (WordPress, Rank Math SEO), implementing analytics-driven UX improvements and AI-assisted editorial workflows.",
     ];
-    
-    job2Duties.forEach(duty => {
-      const dutyLines = doc.splitTextToSize('• ' + duty, pageWidth - 2 * margin - 5);
+    job2Duties.forEach((duty) => {
+      const dutyLines = doc.splitTextToSize(
+        "• " + duty,
+        pageWidth - 2 * margin - 5,
+      );
       doc.text(dutyLines, margin + 3, yPos);
       yPos += dutyLines.length * 5;
     });
     yPos += 5;
 
-    // Check if we need a new page
-    yPos = checkPageBreak(doc, yPos, PAGE_BREAK_THRESHOLD_HIGH);
+    yPos = checkPageBreak(doc, yPos, PAGE_BREAK_THRESHOLD_LOW);
 
-    // Job 3
     doc.setFontSize(11);
-    doc.setFont('helvetica', 'bold');
-    doc.text('IT Support Staff (Contract)', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text(
+      "IT Support Specialist & Computer Science Instructor",
+      margin,
+      yPos,
+    );
     yPos += 5;
     doc.setFontSize(10);
-    doc.setFont('helvetica', 'italic');
-    doc.text('Progress International College (PICO), Oke-Igbo, Ondo City | Sept 2022 - Dec 2022', margin, yPos);
+    doc.setFont("helvetica", "italic");
+    doc.text("STETCOM, Kogi State, Nigeria | 2023 - 2026", margin, yPos);
     yPos += 6;
-    
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     const job3Duties = [
-      'Provided on-site technical support for faculty, staff, and students',
-      'Installed, configured, and maintained computer systems and software applications',
-      'Troubleshot hardware and software issues to minimize downtime',
-      'Assisted in the setup and maintenance of computer labs and educational technology',
-      'Documented technical procedures and created user guides for common IT tasks'
+      "Administered and supported school IT infrastructure, computer systems, networks and digital learning platforms, maintaining reliable access for staff and students.",
+      "Delivered Computer Science and IT instruction through structured curricula, practical training and technology-based learning activities.",
+      "Trained staff in digital productivity tools and supported the adoption of technology for teaching and administrative activities.",
+      "Implemented and supported access-control, data protection and basic cybersecurity practices for institutional systems and digital records.",
+      "Diagnosed and resolved hardware, software, connectivity and system-related issues across the school environment.",
     ];
-    
-    job3Duties.forEach(duty => {
-      const dutyLines = doc.splitTextToSize('• ' + duty, pageWidth - 2 * margin - 5);
+    job3Duties.forEach((duty) => {
+      const dutyLines = doc.splitTextToSize(
+        "• " + duty,
+        pageWidth - 2 * margin - 5,
+      );
       doc.text(dutyLines, margin + 3, yPos);
       yPos += dutyLines.length * 5;
     });
     yPos += 5;
 
-    // Job 4
+    yPos = checkPageBreak(doc, yPos, PAGE_BREAK_THRESHOLD_LOW);
+
     doc.setFontSize(11);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Support Staff', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("IT Support Staff", margin, yPos);
     yPos += 5;
     doc.setFontSize(10);
-    doc.setFont('helvetica', 'italic');
-    doc.text('Preston International School, Akure, Ondo State | Jan 2022 - Sept 2022', margin, yPos);
+    doc.setFont("helvetica", "italic");
+    doc.text(
+      "Progress International College (PICO), Oke-Igbo, Ondo State | September 2022 - December 2022",
+      margin,
+      yPos,
+    );
     yPos += 6;
-    
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     const job4Duties = [
-      'Provided technical and administrative support to enhance school operations',
-      'Assisted in managing digital learning platforms and online resources',
-      'Supported the integration of technology into classroom instruction',
-      'Maintained student information systems and school databases',
-      'Coordinated with teachers to implement technology-enhanced learning experiences'
+      "Provided technical support for computer systems, software applications and network connectivity for staff and students.",
+      "Configured and maintained computer laboratory systems to support classroom instruction and administrative operations.",
+      "Troubleshot hardware and software issues, reducing interruptions to school activities.",
+      "Prepared technical documentation and user guides to support routine IT operations and troubleshooting.",
     ];
-    
-    job4Duties.forEach(duty => {
-      const dutyLines = doc.splitTextToSize('• ' + duty, pageWidth - 2 * margin - 5);
+    job4Duties.forEach((duty) => {
+      const dutyLines = doc.splitTextToSize(
+        "• " + duty,
+        pageWidth - 2 * margin - 5,
+      );
       doc.text(dutyLines, margin + 3, yPos);
       yPos += dutyLines.length * 5;
     });
     yPos += 5;
 
-    // Check if we need a new page
     yPos = checkPageBreak(doc, yPos, PAGE_BREAK_THRESHOLD_LOW);
 
-    // Job 5
     doc.setFontSize(11);
-    doc.setFont('helvetica', 'bold');
-    doc.text('ICT Instructor', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("IT & Administrative Support Staff", margin, yPos);
     yPos += 5;
     doc.setFontSize(10);
-    doc.setFont('helvetica', 'italic');
-    doc.text('Nigerian Naval School, Imeri, Ondo State | 2015 - 2021', margin, yPos);
+    doc.setFont("helvetica", "italic");
+    doc.text(
+      "Preston International School, Akure, Ondo State | January 2022 - September 2022",
+      margin,
+      yPos,
+    );
     yPos += 6;
-    
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     const job5Duties = [
-      'Taught computer science and ICT courses to students at various grade levels',
-      'Developed and implemented comprehensive ICT curriculum aligned with national standards',
-      'Maintained and managed computer laboratories and ICT infrastructure',
-      'Provided technical training and support to staff members to enhance digital literacy',
-      'Organized and supervised ICT-related extracurricular activities and competitions',
-      'Troubleshot and resolved hardware and software issues for school systems',
-      'Implemented basic network administration and cybersecurity protocols'
+      "Supported the administration and maintenance of student information systems, school databases and digital learning platforms.",
+      "Assisted with digital record management, system troubleshooting and routine IT administration.",
+      "Collaborated with teachers and administrative staff to integrate digital tools into instructional and operational workflows.",
+      "Provided technical support for computer systems, educational software and digital platforms used across the institution.",
     ];
-    
-    job5Duties.forEach(duty => {
-      const dutyLines = doc.splitTextToSize('• ' + duty, pageWidth - 2 * margin - 5);
+    job5Duties.forEach((duty) => {
+      const dutyLines = doc.splitTextToSize(
+        "• " + duty,
+        pageWidth - 2 * margin - 5,
+      );
       doc.text(dutyLines, margin + 3, yPos);
       yPos += dutyLines.length * 5;
     });
-    yPos += sectionSpacing;
+    yPos += 5;
 
-    // Check if we need a new page
     yPos = checkPageBreak(doc, yPos, PAGE_BREAK_THRESHOLD_LOW);
+
+    doc.setFontSize(11);
+    doc.setFont("helvetica", "bold");
+    doc.text("Lead Instructor & Database Administrator", margin, yPos);
+    yPos += 5;
+    doc.setFontSize(10);
+    doc.setFont("helvetica", "italic");
+    doc.text(
+      "Nigerian Navy Secondary School, Imeri, Ondo State | 2016 - 2021",
+      margin,
+      yPos,
+    );
+    yPos += 6;
+    doc.setFont("helvetica", "normal");
+    const job6Duties = [
+      "Led the transition from manual student grading and report generation to a digital e-result processing portal, improving the efficiency of academic reporting and reducing manual processing.",
+      "Administered and maintained the portal’s MySQL relational database, managing database integrity, data consistency, backup procedures and operational reliability.",
+      "Troubleshot frontend, backend, database and system-related issues affecting the school’s digital platforms.",
+      "Delivered Computer Science and IT instruction and supported staff in the adoption and effective use of digital tools.",
+      "Supported the administration and maintenance of computer systems and technology infrastructure used for teaching and academic operations.",
+    ];
+    job6Duties.forEach((duty) => {
+      const dutyLines = doc.splitTextToSize(
+        "• " + duty,
+        pageWidth - 2 * margin - 5,
+      );
+      doc.text(dutyLines, margin + 3, yPos);
+      yPos += dutyLines.length * 5;
+    });
+    yPos += 5;
+
+    yPos += sectionSpacing;
 
     // Education Section
     doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('EDUCATION', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("EDUCATION", margin, yPos);
     yPos += lineHeight + 2;
 
-    doc.setFontSize(11);
-    doc.text('M.Sc. Computer Science (In View)', margin, yPos);
-    yPos += 5;
-    doc.setFontSize(10);
-    doc.setFont('helvetica', 'normal');
-    doc.text('Adekunle Ajasin University Akungba Akoko | Expected Completion', margin, yPos);
-    yPos += 7;
-
-    doc.setFontSize(11);
-    doc.setFont('helvetica', 'bold');
-    doc.text('B.Sc. Computer Science', margin, yPos);
-    yPos += 5;
-    doc.setFontSize(10);
-    doc.setFont('helvetica', 'normal');
-    doc.text('Adekunle Ajasin University Akungba Akoko | 2014', margin, yPos);
-    yPos += sectionSpacing;
+    const educationItems = [
+      [
+        "M.Sc. Computer Science (Master of Science)",
+        "Adekunle Ajasin University, Akungba-Akoko | In Progress",
+      ],
+      [
+        "PGD in Computer Science (Postgraduate Diploma)",
+        "Adekunle Ajasin University, Akungba-Akoko | 2023",
+      ],
+      [
+        "B.Sc. Computer Science (Bachelor of Science)",
+        "Adekunle Ajasin University, Akungba-Akoko | 2014",
+      ],
+    ];
+    educationItems.forEach(([degree, details]) => {
+      doc.setFontSize(11);
+      doc.setFont("helvetica", "bold");
+      doc.text(degree, margin, yPos);
+      yPos += 5;
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "normal");
+      doc.text(details, margin, yPos);
+      yPos += 7;
+    });
+    yPos += 3;
 
     // Training & Certifications Section
     doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('TRAINING & CERTIFICATIONS', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("TRAINING & CERTIFICATIONS", margin, yPos);
     yPos += lineHeight + 2;
 
     doc.setFontSize(10);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Certificate of Participation - Global Emerging Tech Summit \'21', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text(
+      "Certificate of Participation - Global Emerging Tech Summit '21",
+      margin,
+      yPos,
+    );
     yPos += 5;
-    doc.setFont('helvetica', 'normal');
-    doc.text('University of Emerging Technologies | 2021', margin, yPos);
+    doc.setFont("helvetica", "normal");
+    doc.text("University of Emerging Technologies | 2021", margin, yPos);
     yPos += 4;
-    doc.setFont('helvetica', 'italic');
-    doc.text('The Tools and Applications of Machine Learning and Artificial Intelligence', margin, yPos);
+    doc.setFont("helvetica", "italic");
+    doc.text(
+      "The Tools and Applications of Machine Learning and Artificial Intelligence",
+      margin,
+      yPos,
+    );
     yPos += 7;
 
-    doc.setFont('helvetica', 'bold');
-    doc.text('Certificate of Attendance - Adapting To New Normal Post COVID-19', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text(
+      "Certificate of Attendance - Adapting To New Normal Post COVID-19",
+      margin,
+      yPos,
+    );
     yPos += 5;
-    doc.setFont('helvetica', 'normal');
-    doc.text('Computer and Telecom Service Limited (CTSLLC) | 2020', margin, yPos);
+    doc.setFont("helvetica", "normal");
+    doc.text(
+      "Computer and Telecom Service Limited (CTSLLC) | 2020",
+      margin,
+      yPos,
+    );
     yPos += 4;
-    doc.setFont('helvetica', 'italic');
-    doc.text('Pandemic In Education Service Delivery', margin, yPos);
+    doc.setFont("helvetica", "italic");
+    doc.text("Pandemic In Education Service Delivery", margin, yPos);
+    yPos += 7;
+
+    const udemyCourses = [
+      "The Complete Fullstack Web Developer Course — Udemy, Kalob Taulien",
+      "Ionic & AngularJS: Principles of Mobile and Web Development — Udemy, Kalob Taulien",
+      "Git & GitHub Crash Course: Version Control & Repository Management — Udemy, Kalob Taulien",
+    ];
+    udemyCourses.forEach((course) => {
+      yPos = checkPageBreak(doc, yPos, PAGE_BREAK_THRESHOLD_LOW);
+      doc.setFont("helvetica", "normal");
+      const courseLines = doc.splitTextToSize(
+        "• " + course,
+        pageWidth - 2 * margin - 3,
+      );
+      doc.text(courseLines, margin + 2, yPos);
+      yPos += courseLines.length * 5 + 2;
+    });
     yPos += sectionSpacing;
 
     // Check if we need a new page
@@ -282,42 +480,59 @@ const Resume: React.FC = () => {
 
     // Language Skills Section
     doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('LANGUAGE SKILLS', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("LANGUAGE SKILLS", margin, yPos);
     yPos += lineHeight + 2;
 
     doc.setFontSize(10);
-    doc.setFont('helvetica', 'normal');
-    doc.text('English (Fluent), Yoruba (Native), Sign Language (Proficient), Hausa (Basic), Igbo (Basic)', margin, yPos);
+    doc.setFont("helvetica", "normal");
+    doc.text(
+      "English (Fluent), Yoruba (Native), Sign Language (Proficient), Hausa (Basic), Igbo (Basic)",
+      margin,
+      yPos,
+    );
     yPos += sectionSpacing;
 
     // Skills Section
     doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('SKILLS & TECHNOLOGIES', margin, yPos);
+    doc.setFont("helvetica", "bold");
+    doc.text("SKILLS & TECHNOLOGIES", margin, yPos);
     yPos += lineHeight + 2;
 
-    doc.setFontSize(10);
-    doc.setFont('helvetica', 'normal');
-    const skillsText = SKILLS.join(', ');
-    const skillsLines = doc.splitTextToSize(skillsText, pageWidth - 2 * margin);
-    doc.text(skillsLines, margin, yPos);
-    yPos += skillsLines.length * lineHeight;
+    SKILL_CATEGORIES.forEach((category) => {
+      yPos = checkPageBreak(doc, yPos, PAGE_BREAK_THRESHOLD_LOW);
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "bold");
+      const categoryTitleLines = doc.splitTextToSize(
+        category.title,
+        pageWidth - 2 * margin,
+      );
+      doc.text(categoryTitleLines, margin, yPos);
+      yPos += categoryTitleLines.length * 5;
+
+      doc.setFont("helvetica", "normal");
+      const categorySkillsLines = doc.splitTextToSize(
+        category.skills.join(", "),
+        pageWidth - 2 * margin - 3,
+      );
+      doc.text(categorySkillsLines, margin + 3, yPos);
+      yPos += categorySkillsLines.length * 5 + 3;
+    });
 
     // Save the PDF
-    doc.save('Ogunyankin_Olumuyiwa_Resume.pdf');
+    doc.save("Ogunyankin_Olumuyiwa_Resume.pdf");
   };
 
-return (
+  return (
     <div className="min-h-screen bg-gradient-to-br from-[#1f2235] via-[#252841] to-[#1f2235] text-white px-4 py-16 md:px-8">
-      <motion.div 
+      <motion.div
         className="max-w-7xl mx-auto bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 rounded-3xl shadow-2xl grid grid-cols-1 md:grid-cols-3 overflow-hidden border border-gray-700"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
         {/* Left Sidebar */}
-        <motion.div 
+        <motion.div
           className="bg-[#141e30] rounded-t-3xl md:rounded-t-none md:rounded-l-3xl p-6 flex flex-col items-center space-y-4"
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
@@ -331,9 +546,13 @@ return (
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           />
-          <h1 className="text-3xl font-bold text-white text-center">Ogunyankin Olumuyiwa</h1>
-          <p className="text-yellow-400 text-center font-semibold text-lg">UI/UX Designer | Frontend Developer | Mobile App Developer</p>
-          <motion.div 
+          <h1 className="text-3xl font-bold text-white text-center">
+            Ogunyankin Olumuyiwa
+          </h1>
+          <p className="text-yellow-400 text-center font-semibold text-lg">
+            Software Engineer | Full-Stack Web & Mobile Developer
+          </p>
+          <motion.div
             className="mt-4 space-y-3 text-center text-sm w-full"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -341,7 +560,7 @@ return (
           >
             <div className="bg-gray-800/50 rounded-xl p-4 space-y-2 backdrop-blur-sm border border-gray-700 hover:border-yellow-400 transition-colors duration-300">
               <p className="text-yellow-400 font-semibold flex items-center justify-center gap-2">
-                📍 Nigeria | 🌐{' '}
+                📍 Nigeria | 🌐{" "}
                 <a
                   href="https://devability.vercel.app/"
                   target="_blank"
@@ -354,7 +573,7 @@ return (
               <p className="text-gray-300">📱 +234 706 838 2474</p>
               <p className="text-gray-300">📧 ogunyankinolumuyiwa@gmail.com</p>
               <p className="text-gray-300">
-                GitHub:{' '}
+                GitHub:{" "}
                 <a
                   href="https://github.com/Olamability"
                   target="_blank"
@@ -365,7 +584,7 @@ return (
                 </a>
               </p>
               <p className="text-gray-300">
-                LinkedIn:{' '}
+                LinkedIn:{" "}
                 <a
                   href="https://linkedin.com/in/olumuyiwa-ogunyankin-2208b6201"
                   target="_blank"
@@ -380,7 +599,7 @@ return (
         </motion.div>
 
         {/* Right Content */}
-        <motion.div 
+        <motion.div
           className="col-span-2 p-8 space-y-10"
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
@@ -392,17 +611,25 @@ return (
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
           >
-            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">— About Me</p>
+            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">
+              — About Me
+            </p>
             <h2 className="text-3xl text-white font-bold mb-6 border-b-2 border-yellow-400 pb-3 inline-block">
               Summary
             </h2>
             <div className="mt-6 bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
               <p className="text-gray-300 leading-relaxed">
-                A dedicated and versatile IT professional with over 8 years of experience spanning education, technical support, and software development. 
-                My journey began as an ICT Instructor at Nigerian Naval School Imeri, where I developed a passion for technology education and digital transformation. 
-                Currently serving as an IT Support Staff/Teacher and UI/UX Designer | Frontend Developer | Mobile App Developer, I combine technical expertise 
-                with educational insight to create innovative digital solutions. I specialize in designing intuitive user interfaces, developing responsive 
-                web and mobile applications, and providing comprehensive IT support across educational and corporate environments.
+                A Software Engineer with over 5 years of experience across
+                software development, IT support, database administration,
+                systems troubleshooting and technology education. Experienced in
+                designing, developing and deploying web and mobile applications
+                using JavaScript, TypeScript, React.js, Next.js and React Native
+                (Expo). Skilled in API integration, database-driven application
+                development, authentication, payment processing, CMS integration
+                and cloud deployment. Combines practical software engineering
+                experience with analytical problem-solving, technical support,
+                infrastructure troubleshooting and a commitment to building
+                reliable, user-focused digital solutions.
               </p>
             </div>
           </motion.div>
@@ -413,77 +640,199 @@ return (
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
           >
-            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">— Work Experience</p>
+            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">
+              — Work Experience
+            </p>
             <h2 className="text-3xl text-white font-bold mb-6 border-b-2 border-yellow-400 pb-3 inline-block">
               Professional Journey
             </h2>
             <div className="mt-6 space-y-6">
-              {/* Current Position 1 */}
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-xl text-yellow-400">IT Support Staff/Teacher</h3>
-                <p className="text-gray-400 mt-1">STETCOM, Kogi State • 2023 - Present</p>
+                <h3 className="font-bold text-xl text-yellow-400">
+                  IT Systems Support Engineer / Software Engineer
+                </h3>
+                <p className="text-gray-400 mt-1">
+                  Toltem Tech International Limited, Akure, Ondo State (Hybrid)
+                  • October 2026 - Present
+                </p>
                 <ul className="mt-3 text-gray-300 leading-relaxed list-disc list-inside space-y-2">
-                  <li>Provide comprehensive technical support for staff and students, ensuring smooth operation of IT infrastructure</li>
-                  <li>Teach computer science and IT courses, developing curriculum aligned with educational standards</li>
-                  <li>Maintain and troubleshoot computer systems, networks, and educational technology equipment</li>
-                  <li>Train teachers and staff on effective use of educational technology platforms and tools</li>
-                  <li>Manage school's digital learning management systems and online resources</li>
-                  <li>Implement cybersecurity measures to protect student and institutional data</li>
+                  <li>
+                    Develop, deploy and maintain internal software applications
+                    and web-based systems to support business operations,
+                    workflow automation and service delivery.
+                  </li>
+                  <li>
+                    Diagnose and troubleshoot application, operating system,
+                    database and infrastructure-related issues, contributing to
+                    system availability and operational continuity.
+                  </li>
+                  <li>
+                    Investigate software and hardware faults using systematic
+                    diagnostic procedures, command-line tools, application logs
+                    and system-level monitoring.
+                  </li>
+                  <li>
+                    Analyze system performance and operational workflows to
+                    identify technical bottlenecks and recommend improvements to
+                    application performance and infrastructure reliability.
+                  </li>
                 </ul>
               </div>
 
-              {/* Current Position 2 */}
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-xl text-yellow-400">UI/UX Designer | Frontend Developer | Mobile App Developer</h3>
-                <p className="text-gray-400 mt-1">Ability Digitalz Media • 2023 - Present</p>
+                <h3 className="font-bold text-xl text-yellow-400">
+                  Full-Stack Web & Mobile App Developer (Freelance)
+                </h3>
+                <p className="text-gray-400 mt-1">
+                  Ability Digitalz Media • Remote • 2023 - Present
+                </p>
                 <ul className="mt-3 text-gray-300 leading-relaxed list-disc list-inside space-y-2">
-                  <li>Design and develop responsive websites and modern web applications using React, TypeScript, and Tailwind CSS</li>
-                  <li>Create intuitive user interfaces and engaging user experiences through comprehensive UX research and design</li>
-                  <li>Build cross-platform mobile applications using React Native and Flutter frameworks</li>
-                  <li>Collaborate with clients to understand requirements and deliver customized digital solutions</li>
-                  <li>Conduct usability testing and iterate designs based on user feedback and analytics</li>
-                  <li>Develop and maintain design systems and component libraries for consistent branding</li>
+                  <li>
+                    Design and engineer scalable web and cross-platform mobile
+                    applications using React.js, Next.js, React Native (Expo),
+                    TypeScript, and Tailwind CSS/NativeWind.
+                  </li>
+                  <li>
+                    Translate Figma prototypes into responsive interfaces,
+                    integrating backend databases (Supabase, PostgreSQL, Sanity
+                    CMS), authentication (Clerk), and secure payment workflows
+                    (Stripe, Paystack).
+                  </li>
+                  <li>
+                    Manage and optimize digital publishing platforms (WordPress,
+                    Rank Math SEO), implementing analytics-driven UX
+                    improvements and AI-assisted editorial workflows.
+                  </li>
                 </ul>
               </div>
 
-              {/* Contract Position */}
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-xl text-white">IT Support Staff (Contract)</h3>
-                <p className="text-gray-400 mt-1">Progress International College (PICO), Oke-Igbo, Ondo City • Sept 2022 - Dec 2022</p>
+                <h3 className="font-bold text-xl text-white">
+                  IT Support Specialist & Computer Science Instructor
+                </h3>
+                <p className="text-gray-400 mt-1">
+                  STETCOM, Kogi State, Nigeria • 2023 - 2026
+                </p>
                 <ul className="mt-3 text-gray-300 leading-relaxed list-disc list-inside space-y-2">
-                  <li>Provided on-site technical support for faculty, staff, and students</li>
-                  <li>Installed, configured, and maintained computer systems and software applications</li>
-                  <li>Troubleshot hardware and software issues to minimize downtime</li>
-                  <li>Assisted in the setup and maintenance of computer labs and educational technology</li>
-                  <li>Documented technical procedures and created user guides for common IT tasks</li>
+                  <li>
+                    Administered and supported school IT infrastructure,
+                    computer systems, networks and digital learning platforms,
+                    maintaining reliable access for staff and students.
+                  </li>
+                  <li>
+                    Delivered Computer Science and IT instruction through
+                    structured curricula, practical training and
+                    technology-based learning activities.
+                  </li>
+                  <li>
+                    Trained staff in digital productivity tools and supported
+                    the adoption of technology for teaching and administrative
+                    activities.
+                  </li>
+                  <li>
+                    Implemented and supported access-control, data protection
+                    and basic cybersecurity practices for institutional systems
+                    and digital records.
+                  </li>
+                  <li>
+                    Diagnosed and resolved hardware, software, connectivity and
+                    system-related issues across the school environment.
+                  </li>
                 </ul>
               </div>
 
-              {/* Preston International School */}
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-xl text-white">Support Staff</h3>
-                <p className="text-gray-400 mt-1">Preston International School, Akure, Ondo State • Jan 2022 - Sept 2022</p>
+                <h3 className="font-bold text-xl text-white">
+                  IT Support Staff
+                </h3>
+                <p className="text-gray-400 mt-1">
+                  Progress International College (PICO), Oke-Igbo, Ondo State •
+                  September 2022 - December 2022
+                </p>
                 <ul className="mt-3 text-gray-300 leading-relaxed list-disc list-inside space-y-2">
-                  <li>Provided technical and administrative support to enhance school operations</li>
-                  <li>Assisted in managing digital learning platforms and online resources</li>
-                  <li>Supported the integration of technology into classroom instruction</li>
-                  <li>Maintained student information systems and school databases</li>
-                  <li>Coordinated with teachers to implement technology-enhanced learning experiences</li>
+                  <li>
+                    Provided technical support for computer systems, software
+                    applications and network connectivity for staff and
+                    students.
+                  </li>
+                  <li>
+                    Configured and maintained computer laboratory systems to
+                    support classroom instruction and administrative operations.
+                  </li>
+                  <li>
+                    Troubleshot hardware and software issues, reducing
+                    interruptions to school activities.
+                  </li>
+                  <li>
+                    Prepared technical documentation and user guides to support
+                    routine IT operations and troubleshooting.
+                  </li>
                 </ul>
               </div>
 
-              {/* Nigerian Naval School */}
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-xl text-white">ICT Instructor</h3>
-                <p className="text-gray-400 mt-1">Nigerian Naval School, Imeri, Ondo State • 2015 - 2021</p>
+                <h3 className="font-bold text-xl text-white">
+                  IT & Administrative Support Staff
+                </h3>
+                <p className="text-gray-400 mt-1">
+                  Preston International School, Akure, Ondo State • January 2022
+                  - September 2022
+                </p>
                 <ul className="mt-3 text-gray-300 leading-relaxed list-disc list-inside space-y-2">
-                  <li>Taught computer science and ICT courses to students at various grade levels</li>
-                  <li>Developed and implemented comprehensive ICT curriculum aligned with national standards</li>
-                  <li>Maintained and managed computer laboratories and ICT infrastructure</li>
-                  <li>Provided technical training and support to staff members to enhance digital literacy</li>
-                  <li>Organized and supervised ICT-related extracurricular activities and competitions</li>
-                  <li>Troubleshot and resolved hardware and software issues for school systems</li>
-                  <li>Implemented basic network administration and cybersecurity protocols</li>
+                  <li>
+                    Supported the administration and maintenance of student
+                    information systems, school databases and digital learning
+                    platforms.
+                  </li>
+                  <li>
+                    Assisted with digital record management, system
+                    troubleshooting and routine IT administration.
+                  </li>
+                  <li>
+                    Collaborated with teachers and administrative staff to
+                    integrate digital tools into instructional and operational
+                    workflows.
+                  </li>
+                  <li>
+                    Provided technical support for computer systems, educational
+                    software and digital platforms used across the institution.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
+                <h3 className="font-bold text-xl text-white">
+                  Lead Instructor & Database Administrator
+                </h3>
+                <p className="text-gray-400 mt-1">
+                  Nigerian Navy Secondary School, Imeri, Ondo State • 2016 -
+                  2021
+                </p>
+                <ul className="mt-3 text-gray-300 leading-relaxed list-disc list-inside space-y-2">
+                  <li>
+                    Led the transition from manual student grading and report
+                    generation to a digital e-result processing portal,
+                    improving the efficiency of academic reporting and reducing
+                    manual processing.
+                  </li>
+                  <li>
+                    Administered and maintained the portal’s MySQL relational
+                    database, managing database integrity, data consistency,
+                    backup procedures and operational reliability.
+                  </li>
+                  <li>
+                    Troubleshot frontend, backend, database and system-related
+                    issues affecting the school’s digital platforms.
+                  </li>
+                  <li>
+                    Delivered Computer Science and IT instruction and supported
+                    staff in the adoption and effective use of digital tools.
+                  </li>
+                  <li>
+                    Supported the administration and maintenance of computer
+                    systems and technology infrastructure used for teaching and
+                    academic operations.
+                  </li>
                 </ul>
               </div>
             </div>
@@ -495,18 +844,36 @@ return (
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">— Education</p>
+            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">
+              — Education
+            </p>
             <h2 className="text-3xl text-white font-bold mb-6 border-b-2 border-yellow-400 pb-3 inline-block">
               Academic Background
             </h2>
             <div className="mt-6 space-y-4">
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-xl text-yellow-400">M.Sc. Computer Science (In View)</h3>
-                <p className="text-gray-300 mt-2">Adekunle Ajasin University Akungba Akoko • Expected Completion</p>
+                <h3 className="font-bold text-xl text-yellow-400">
+                  M.Sc. in Computer Science (Master of Science)
+                </h3>
+                <p className="text-gray-300 mt-2">
+                  Adekunle Ajasin University, Akungba-Akoko • In Progress
+                </p>
               </div>
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-xl text-white">B.Sc. Computer Science</h3>
-                <p className="text-gray-300 mt-2">Adekunle Ajasin University Akungba Akoko • 2014</p>
+                <h3 className="font-bold text-xl text-white">
+                  PGD in Computer Science (Postgraduate Diploma)
+                </h3>
+                <p className="text-gray-300 mt-2">
+                  Adekunle Ajasin University, Akungba-Akoko • 2023
+                </p>
+              </div>
+              <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
+                <h3 className="font-bold text-xl text-white">
+                  B.Sc. in Computer Science (Bachelor of Science)
+                </h3>
+                <p className="text-gray-300 mt-2">
+                  Adekunle Ajasin University, Akungba-Akoko • 2014
+                </p>
               </div>
             </div>
           </motion.div>
@@ -517,20 +884,55 @@ return (
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
           >
-            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">— Training & Certifications</p>
+            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">
+              — Training & Certifications
+            </p>
             <h2 className="text-3xl text-white font-bold mb-6 border-b-2 border-yellow-400 pb-3 inline-block">
               Professional Development
             </h2>
             <div className="mt-6 space-y-4">
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-lg text-yellow-400">Certificate of Participation - Global Emerging Tech Summit '21</h3>
-                <p className="text-gray-300 mt-2">University of Emerging Technologies • 2021</p>
-                <p className="text-gray-400 mt-1 italic">The Tools and Applications of Machine Learning and Artificial Intelligence</p>
+                <h3 className="font-bold text-lg text-yellow-400">
+                  Certificate of Participation - Global Emerging Tech Summit '21
+                </h3>
+                <p className="text-gray-300 mt-2">
+                  University of Emerging Technologies • 2021
+                </p>
+                <p className="text-gray-400 mt-1 italic">
+                  The Tools and Applications of Machine Learning and Artificial
+                  Intelligence
+                </p>
               </div>
               <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
-                <h3 className="font-bold text-lg text-white">Certificate of Attendance - Adapting To New Normal Post COVID-19</h3>
-                <p className="text-gray-300 mt-2">Computer and Telecom Service Limited (CTSLLC) • 2020</p>
-                <p className="text-gray-400 mt-1 italic">Pandemic In Education Service Delivery</p>
+                <h3 className="font-bold text-lg text-white">
+                  Certificate of Attendance - Adapting To New Normal Post
+                  COVID-19
+                </h3>
+                <p className="text-gray-300 mt-2">
+                  Computer and Telecom Service Limited (CTSLLC) • 2020
+                </p>
+                <p className="text-gray-400 mt-1 italic">
+                  Pandemic In Education Service Delivery
+                </p>
+              </div>
+              <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
+                <h3 className="font-bold text-lg text-yellow-400">
+                  The Complete Fullstack Web Developer Course
+                </h3>
+                <p className="text-gray-300 mt-2">Udemy • Kalob Taulien</p>
+              </div>
+              <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
+                <h3 className="font-bold text-lg text-white">
+                  Ionic & AngularJS: Principles of Mobile and Web Development
+                </h3>
+                <p className="text-gray-300 mt-2">Udemy • Kalob Taulien</p>
+              </div>
+              <div className="bg-gray-800/30 p-6 rounded-xl border border-gray-700 hover:border-yellow-400 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20">
+                <h3 className="font-bold text-lg text-white">
+                  Git & GitHub Crash Course: Version Control & Repository
+                  Management
+                </h3>
+                <p className="text-gray-300 mt-2">Udemy • Kalob Taulien</p>
               </div>
             </div>
           </motion.div>
@@ -541,7 +943,9 @@ return (
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
           >
-            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">— Language Skills</p>
+            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">
+              — Language Skills
+            </p>
             <h2 className="text-3xl text-white font-bold mb-6 border-b-2 border-yellow-400 pb-3 inline-block">
               Communication
             </h2>
@@ -577,21 +981,35 @@ return (
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9 }}
           >
-            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">— Skills & Technologies</p>
+            <p className="uppercase tracking-widest text-xs text-yellow-400 mb-2">
+              — Skills & Technologies
+            </p>
             <h2 className="text-3xl text-white font-bold mb-6 border-b-2 border-yellow-400 pb-3 inline-block">
               Technical Expertise
             </h2>
-            <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4">
-              {SKILLS.map((skill, index) => (
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {SKILL_CATEGORIES.map((category, index) => (
                 <motion.div
-                  key={skill}
-                  className="bg-gradient-to-br from-gray-800 to-gray-900 p-4 rounded-xl text-center font-semibold border border-gray-700 hover:border-yellow-400 hover:shadow-lg hover:shadow-yellow-400/20 transition-all duration-300 hover:scale-105 cursor-default"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.0 + Math.min(index * 0.03, 0.5) }}
+                  key={category.title}
+                  className="bg-gradient-to-br from-gray-800 to-gray-900 p-5 rounded-xl border border-gray-700 hover:border-yellow-400 hover:shadow-lg hover:shadow-yellow-400/20 transition-all duration-300 cursor-default"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.0 + Math.min(index * 0.08, 0.5) }}
                   whileHover={{ y: -5 }}
                 >
-                  <span className="text-white">{skill}</span>
+                  <h3 className="text-yellow-400 font-bold text-lg mb-3">
+                    {category.title}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="bg-gray-700/70 text-gray-200 text-sm px-3 py-1.5 rounded-lg border border-gray-600"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </motion.div>
               ))}
             </div>
@@ -600,7 +1018,7 @@ return (
       </motion.div>
 
       {/* Download PDF Button */}
-      <motion.div 
+      <motion.div
         className="max-w-7xl mx-auto mt-8 flex justify-center"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -610,18 +1028,18 @@ return (
           onClick={handleDownloadPDF}
           className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-4 px-8 rounded-xl shadow-lg hover:shadow-yellow-400/50 transition-all duration-300 transform hover:scale-105 flex items-center gap-3"
         >
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            className="h-6 w-6" 
-            fill="none" 
-            viewBox="0 0 24 24" 
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path 
-              strokeLinecap="round" 
-              strokeLinejoin="round" 
-              strokeWidth={2} 
-              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" 
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
             />
           </svg>
           Download Resume as PDF

@@ -38,7 +38,8 @@ const allProjects: Project[] = [
     title: "RoyalHomes & Park",
     category: "UI/UX Design",
     tools: "Figma, Mobile Design, Prototyping",
-    description: "A high-fidelity unified search mobile app designed to help users effortlessly find and book the perfect residential homes for relocating family members and scenic park spaces for outdoor picnics.",
+    description:
+      "A high-fidelity unified search mobile app designed to help users effortlessly find and book the perfect residential homes for relocating family members and scenic park spaces for outdoor picnics.",
     link: "https://www.figma.com/proto/xHou0dZMrZ3oCHMtXvlrup/ShopMore?node-id=4282-605&p=f&t=SThd8hosyc84Bodn-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1",
     type: "github",
     images: [HomeImg, DetailsImg],
@@ -48,7 +49,8 @@ const allProjects: Project[] = [
     title: "VisionFinance Website",
     category: "Frontend Development",
     tools: "React, TypeScript, Tailwind CSS",
-    description: "Modern Personal Finance Dashboard (React/Vue). Interactive dashboard that visually summarizes income, expenses, and savings goals.",
+    description:
+      "Modern Personal Finance Dashboard (React/Vue). Interactive dashboard that visually summarizes income, expenses, and savings goals.",
     link: "https://vision-finance.vercel.app/",
     type: "Demo",
     images: [Vision],
@@ -58,7 +60,8 @@ const allProjects: Project[] = [
     title: "AbilityDigitalz News Platform",
     category: "Web Development",
     tools: "WordPress, SEO, Performance Optimization",
-    description: "A modern news platform built with WordPress delivering optimized content for Nigeria & South Africa. Implemented custom themes, SEO strategies, and performance enhancements for fast loading times.",
+    description:
+      "A modern news platform built with WordPress delivering optimized content for Nigeria & South Africa. Implemented custom themes, SEO strategies, and performance enhancements for fast loading times.",
     link: "https://abilitydigitalz.com.ng",
     type: "live",
     images: [abilitydigitalzImg],
@@ -68,7 +71,8 @@ const allProjects: Project[] = [
     title: "Personal Portfolio Website",
     category: "Frontend Development",
     tools: "React, TypeScript, Tailwind CSS, Framer Motion",
-    description: "A modern, responsive portfolio built with React and TypeScript featuring smooth animations, dark mode support, and optimized performance. Showcases my work with an emphasis on clean UI/UX design.",
+    description:
+      "A modern, responsive portfolio built with React and TypeScript featuring smooth animations, dark mode support, and optimized performance. Showcases my work with an emphasis on clean UI/UX design.",
     link: "https://devability.vercel.app/",
     type: "live",
     images: [AbImg, AbiImg],
@@ -78,7 +82,8 @@ const allProjects: Project[] = [
     title: "Dipodemy Learning Platform",
     category: "Mobile App Development",
     tools: "React Native, Supabase, Expo",
-    description: "An online learning mobile app connecting users with tech resources, classes, and courses. Features real-time data sync, video integration, and a beautiful, intuitive interface designed for seamless learning experiences.",
+    description:
+      "An online learning mobile app connecting users with tech resources, classes, and courses. Features real-time data sync, video integration, and a beautiful, intuitive interface designed for seamless learning experiences.",
     link: "https://expo.dev/preview/update?message=fix%3A+youtube+done&updateRuntimeVersion=1.0.1&createdAt=2025-07-28T15%3A28%3A53.200Z&slug=exp&projectId=4e73b6bd-1669-4aa4-8f1e-861c8d83f8a7&group=7c47bbc3-e0df-41c7-b751-ed98554d6dbe",
     type: "github",
     images: [Dipodemy1Img, Dipodemy2Img, Dipodemy3Img],
@@ -88,7 +93,8 @@ const allProjects: Project[] = [
     title: "MagiceSIM App",
     category: "UI/UX Design",
     tools: "Figma, FlutterFlow, Mobile Design",
-    description: "A beautifully designed eSIM marketplace app built with FlutterFlow. Focused on creating an intuitive user experience for purchasing and managing eSIMs with modern UI patterns and smooth interactions.",
+    description:
+      "A beautifully designed eSIM marketplace app built with FlutterFlow. Focused on creating an intuitive user experience for purchasing and managing eSIMs with modern UI patterns and smooth interactions.",
     link: "https://esimmagic.com/",
     type: "github",
     images: [LoginImg, CaptureImg, CheckoutImg],
@@ -98,7 +104,8 @@ const allProjects: Project[] = [
     title: "SpazCalc Calculator App",
     category: "Mobile App Development",
     tools: "FlutterFlow, Mobile UI Design",
-    description: "A feature-rich calculator app with a clean, modern interface. Demonstrates proficiency in no-code/low-code development while maintaining high design standards and user experience principles.",
+    description:
+      "A feature-rich calculator app with a clean, modern interface. Demonstrates proficiency in no-code/low-code development while maintaining high design standards and user experience principles.",
     link: "#",
     type: "github",
     images: [SpazCalcImg, SpazrCalc2Img],
@@ -113,12 +120,16 @@ const ProjectCard: React.FC = () => {
 
   const handlePrevImage = () => {
     if (!modalProject) return;
-    setModalImageIndex((prev) => (prev > 0 ? prev - 1 : modalProject.images.length - 1));
+    setModalImageIndex((prev) =>
+      prev > 0 ? prev - 1 : modalProject.images.length - 1,
+    );
   };
 
   const handleNextImage = () => {
     if (!modalProject) return;
-    setModalImageIndex((prev) => (prev < modalProject.images.length - 1 ? prev + 1 : 0));
+    setModalImageIndex((prev) =>
+      prev < modalProject.images.length - 1 ? prev + 1 : 0,
+    );
   };
 
   useEffect(() => {
@@ -140,7 +151,10 @@ const ProjectCard: React.FC = () => {
     };
   }, [modalProject, modalImageIndex]);
 
-  const categories: string[] = ["All", ...new Set(allProjects.map((p) => p.category))];
+  const categories: string[] = [
+    "All",
+    ...new Set(allProjects.map((p) => p.category)),
+  ];
   const buttonRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
 
   const handleCategoryClick = (cat: string) => {
@@ -187,10 +201,11 @@ const ProjectCard: React.FC = () => {
                 buttonRefs.current[cat] = el;
               }}
               onClick={() => handleCategoryClick(cat)}
-              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shrink-0 snap-center ${selectedCategory === cat
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shrink-0 snap-center ${
+                selectedCategory === cat
                   ? "bg-yellow-500 text-gray-900 shadow-lg shadow-yellow-500/50 scale-105"
                   : "bg-transparent text-gray-300 hover:bg-gray-800 hover:text-white"
-                } ${clickedCategory === cat ? "animate-pulse" : ""}`}
+              } ${clickedCategory === cat ? "animate-pulse" : ""}`}
             >
               {cat}
             </button>
@@ -266,9 +281,21 @@ const ProjectCard: React.FC = () => {
                   ? "View Live Site"
                   : project.type === "github"
                     ? "View Project"
-                    : "Demo"}
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    : project.type === "case-study"
+                      ? "Project Details"
+                      : "Demo"}
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
                 </svg>
               </a>
             </div>
@@ -278,15 +305,17 @@ const ProjectCard: React.FC = () => {
 
       {/* Modal for Image Preview */}
       {modalProject && modalImageIndex >= 0 && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-50 backdrop-blur-sm cursor-zoom-out"
           onClick={() => {
             setModalProject(null);
             setModalImageIndex(-1);
           }}
         >
-          <div className="relative max-w-6xl w-full mx-4 flex items-center justify-center cursor-default" onClick={(e) => e.stopPropagation()}>
-            
+          <div
+            className="relative max-w-6xl w-full mx-4 flex items-center justify-center cursor-default"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Image Preview & Indicator */}
             <div className="relative max-h-[85vh] flex flex-col items-center select-none">
               <img
@@ -311,8 +340,18 @@ const ProjectCard: React.FC = () => {
                 }}
                 aria-label="Previous image"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 19l-7-7 7-7"
+                  />
                 </svg>
               </button>
             )}
@@ -327,8 +366,18 @@ const ProjectCard: React.FC = () => {
                 }}
                 aria-label="Next image"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 5l7 7-7 7"
+                  />
                 </svg>
               </button>
             )}
@@ -342,8 +391,18 @@ const ProjectCard: React.FC = () => {
               }}
               aria-label="Close preview"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
           </div>
